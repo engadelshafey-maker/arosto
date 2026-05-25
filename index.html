@@ -542,8 +542,9 @@ footer a{color:var(--gold)}
         <div class="admin-section active" id="tabAddProduct">
           <div class="admin-info-card">
             <h4>إضافة ساعة جديدة</h4>
-            <p>اكتب البيانات وضغط "أضف الساعة" — هتظهر فوراً على المتجر بدون ما تلمس كود.</p>
+            <p>عشان المنتج يظهر للكل، أضفه مباشرة في <a href="https://docs.google.com/spreadsheets/d/1UCvPgX1m1xj84Tn1U0MEvxpDEHfNRlOsAmE0WYvXRHw/edit" target="_blank" style="color:var(--gold);text-decoration:underline">Google Sheet المنتجات ↗</a> — وبعدين اضغط "تحديث" هنا.</p>
           </div>
+          <button class="admin-btn" onclick="refreshFromSheets()" style="width:100%;padding:11px;margin-bottom:16px;background:var(--bg4);border:1px solid var(--border-gold);color:var(--gold2)">🔄 تحديث البيانات من Sheets</button>
           <label class="admin-label">اسم الساعة</label>
           <input class="admin-input" id="ap-name" placeholder="مثال: ساعة Arosto Elite - ذهبية فاخرة">
           <label class="admin-label">وصف مختصر</label>
@@ -617,8 +618,9 @@ footer a{color:var(--gold)}
         <div class="admin-section" id="tabManageReviews">
           <div class="admin-info-card">
             <h4>إضافة تقييم عميل</h4>
-            <p>أضف تقييمات العملاء الحقيقيين هنا — بتظهر على المتجر فوراً.</p>
+            <p>أضف التقييمات مباشرة في <a href="https://docs.google.com/spreadsheets/d/1VU41doeu5LmFDoto5EZUP9CHQO_XBYavMKCjxQ0EDYI/edit" target="_blank" style="color:var(--gold);text-decoration:underline">Google Sheet التقييمات ↗</a> — وبعدين اضغط "تحديث" عشان تظهر.</p>
           </div>
+          <button class="admin-btn" onclick="refreshFromSheets()" style="width:100%;padding:11px;background:var(--bg4);border:1px solid var(--border-gold);color:var(--gold2)">🔄 تحديث البيانات من Sheets</button>
           <label class="admin-label">اسم العميل</label>
           <input class="admin-input" id="rv-name" placeholder="أحمد محمد">
           <div class="admin-row">
@@ -677,46 +679,117 @@ footer a{color:var(--gold)}
 
 <script>
 // ═══════════════════════════════════════════
-// DATA STORE — LocalStorage
+// CONFIG — Google Sheets IDs
 // ═══════════════════════════════════════════
-const STORE_KEY = 'arosto_data';
+const SHEET_PRODUCTS_ID = '1UCvPgX1m1xj84Tn1U0MEvxpDEHfNRlOsAmE0WYvXRHw';
+const SHEET_REVIEWS_ID  = '1VU41doeu5LmFDoto5EZUP9CHQO_XBYavMKCjxQ0EDYI';
+const SETTINGS_KEY      = 'arosto_settings';
 
-const DEFAULT_DATA = {
+// إعدادات المتجر — بتتحفظ محلياً بس (رقم الواتساب، كلمة السر، الإعلان)
+const DEFAULT_SETTINGS = {
   phone: '201279597662',
   password: 'arosto2026',
-  announcement: '🔥 بمناسبة الإطلاق: شحن مجاني لأول 50 طلب + معاينة الساعة قبل الدفع!',
-  products: [
-    {id:1,name:'ساعة Arosto الكلاسيكية — سير جلد أسود',desc:'ساعة كلاسيكية بحركة يابانية دقيقة وحزام جلد طبيعي أسود. مثالية للمناسبات الرسمية والعمل.',price:650,old:850,cat:'classic',badge:'sale',stock:12,rating:4.8,reviews:47,imgs:['https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=700&q=80','https://images.unsplash.com/photo-1612817159949-195b6eb9e31a?w=700&q=80'],specs:{movement:'كوارتز ياباني',strap:'جلد طبيعي',water:'30 متر',size:'40 مم'}},
-    {id:2,name:'ساعة Arosto Chronograph — معدن فضي فاخر',desc:'كرونوغراف فضي أنيق بحركة متعددة الوظائف. مصنوع من الفولاذ المقاوم للصدأ بتشطيب احترافي.',price:950,old:1300,cat:'chrono',badge:'hot',stock:8,rating:4.9,reviews:83,imgs:['https://images.unsplash.com/photo-1547996160-81dfa63595aa?w=700&q=80','https://images.unsplash.com/photo-1539874754764-5a96559165b0?w=700&q=80'],specs:{movement:'كوارتز متعدد',strap:'فولاذ مقاوم',water:'50 متر',size:'43 مم'}},
-    {id:3,name:'ساعة Arosto Elite — ذهبية كلاسيك',desc:'إطلالة ملكية بلون ذهبي دافئ. مينا بيضاء ناصعة وعقارب ذهبية. لمن يبحث عن التميز.',price:1100,old:1500,cat:'gold',badge:'new',stock:5,rating:4.7,reviews:31,imgs:['https://images.unsplash.com/photo-1508057198894-247b23fe5ade?w=700&q=80','https://images.unsplash.com/photo-1495704907664-81f74a7efd9b?w=700&q=80'],specs:{movement:'كوارتز ياباني',strap:'جلد بني فاخر',water:'30 متر',size:'41 مم'}},
-    {id:4,name:'ساعة Arosto Sport — أسود رياضي بريمييم',desc:'تصميم رياضي عصري بلون أسود متكامل. خفيفة الوزن ومريحة على المعصم طوال اليوم.',price:780,old:980,cat:'sport',badge:'',stock:15,rating:4.6,reviews:56,imgs:['https://images.unsplash.com/photo-1627386629098-e6fb27c8d7a5?w=700&q=80','https://images.unsplash.com/photo-1600003263720-95b45a86035d?w=700&q=80'],specs:{movement:'كوارتز',strap:'سيليكون فاخر',water:'100 متر',size:'44 مم'}}
-  ],
-  reviews: [
-    {id:1,name:'أحمد محمد',city:'القاهرة',stars:5,product:'Arosto Chronograph',text:'الساعة جميلة جداً وصلت في يومين بس، العلبة كانت فخمة جداً وقدمتها هدية لأبويا وانبسط بيها جداً.'},
-    {id:2,name:'محمود علي',city:'الإسكندرية',stars:5,product:'Arosto كلاسيكية',text:'السعر ممتاز جداً مقارنة بالجودة، عاينت الساعة قبل ما أدفع وكانت تستاهل كل قرش، هينصح بيها للجميع.'},
-    {id:3,name:'كريم سامي',city:'الجيزة',stars:5,product:'Arosto Elite ذهبية',text:'من أحسن المشتريات اللي عملتها أونلاين، الساعة أحسن من التصوير بكتير وبتلفت النظر كتير في الشغل.'},
-    {id:4,name:'عمر خالد',city:'المنصورة',stars:4,product:'Arosto Sport',text:'ساعة رياضية ممتازة، تصميمها شيك وخفيفة جداً. التوصيل كان سريع والتعامل كان محترم.'}
-  ]
+  announcement: '🔥 بمناسبة الإطلاق: شحن مجاني لأول 50 طلب + معاينة الساعة قبل الدفع!'
 };
 
-function loadData() {
+function loadSettings() {
   try {
-    const d = localStorage.getItem(STORE_KEY);
-    if (!d) return JSON.parse(JSON.stringify(DEFAULT_DATA));
-    const parsed = JSON.parse(d);
-    // merge defaults for missing keys
-    return {...DEFAULT_DATA, ...parsed, products: parsed.products || DEFAULT_DATA.products, reviews: parsed.reviews || DEFAULT_DATA.reviews};
-  } catch(e) { return JSON.parse(JSON.stringify(DEFAULT_DATA)); }
+    const s = localStorage.getItem(SETTINGS_KEY);
+    return s ? {...DEFAULT_SETTINGS, ...JSON.parse(s)} : {...DEFAULT_SETTINGS};
+  } catch(e) { return {...DEFAULT_SETTINGS}; }
+}
+function saveSettings(s) {
+  try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(s)); } catch(e) {}
 }
 
-function saveData(d) {
-  try { localStorage.setItem(STORE_KEY, JSON.stringify(d)); } catch(e){}
+// ═══════════════════════════════════════════
+// GOOGLE SHEETS CSV PARSER
+// ═══════════════════════════════════════════
+function sheetUrl(id) {
+  return `https://docs.google.com/spreadsheets/d/${id}/gviz/tq?tqx=out:csv&sheet=Sheet1`;
 }
 
-let DATA = loadData();
+function parseCSV(text) {
+  const lines = text.trim().split('\n');
+  const headers = lines[0].split(',').map(h => h.replace(/^"|"$/g,'').trim());
+  return lines.slice(1).map(line => {
+    // handle commas inside quoted fields
+    const vals = [];
+    let cur = '', inQ = false;
+    for(let i=0;i<line.length;i++){
+      const c=line[i];
+      if(c==='"'){ inQ=!inQ; }
+      else if(c===','&&!inQ){ vals.push(cur); cur=''; }
+      else { cur+=c; }
+    }
+    vals.push(cur);
+    const obj = {};
+    headers.forEach((h,i) => { obj[h] = (vals[i]||'').replace(/^"|"$/g,'').trim(); });
+    return obj;
+  }).filter(r => r.id);
+}
+
+function rowToProduct(r) {
+  return {
+    id: +r.id,
+    name: r.name,
+    desc: r.desc||'',
+    price: +r.price||0,
+    old: +r.old||0,
+    cat: r.cat||'classic',
+    badge: r.badge||'',
+    stock: +r.stock||10,
+    rating: +r.rating||4.8,
+    reviews: +r.reviews||0,
+    imgs: [r.img1, r.img2, r.img3].filter(Boolean),
+    specs: { movement:r.movement||'', strap:r.strap||'', water:r.water||'', size:r.size||'' }
+  };
+}
+
+function rowToReview(r) {
+  return {
+    id: +r.id,
+    name: r.name||'',
+    city: r.city||'',
+    stars: +r.stars||5,
+    product: r.product||'',
+    text: r.text||''
+  };
+}
+
+async function fetchProducts() {
+  try {
+    const res = await fetch(sheetUrl(SHEET_PRODUCTS_ID));
+    const text = await res.text();
+    return parseCSV(text).map(rowToProduct);
+  } catch(e) { return []; }
+}
+
+async function fetchReviews() {
+  try {
+    const res = await fetch(sheetUrl(SHEET_REVIEWS_ID));
+    const text = await res.text();
+    return parseCSV(text).map(rowToReview);
+  } catch(e) { return []; }
+}
+
+// ═══════════════════════════════════════════
+// DATA — بيتحمل من Sheets
+// ═══════════════════════════════════════════
+let SETTINGS = loadSettings();
+let DATA = { ...SETTINGS, products: [], reviews: [] };
 let cart = [];
 let currentProduct = null;
 let adminAuthed = false;
+
+// دالة saveData بتحفظ الإعدادات بس (المنتجات والتقييمات في Sheets)
+function saveData(d) {
+  SETTINGS = { phone: d.phone, password: d.password, announcement: d.announcement };
+  saveSettings(SETTINGS);
+  DATA.phone = SETTINGS.phone;
+  DATA.password = SETTINGS.password;
+  DATA.announcement = SETTINGS.announcement;
+}
 
 // ═══════════════════════════════════════════
 // UTILS
@@ -1134,16 +1207,42 @@ $('saveSettings').onclick=()=>{
 };
 
 $('resetData').onclick=()=>{
-  if(confirm('هتحذف كل البيانات وترجع للافتراضي؟')){ localStorage.removeItem(STORE_KEY); location.reload(); }
+  if(confirm('هتحذف الإعدادات وترجع للافتراضي؟')){ localStorage.removeItem(SETTINGS_KEY); location.reload(); }
 };
 
 // ═══════════════════════════════════════════
-// INIT
+// REFRESH FROM SHEETS
 // ═══════════════════════════════════════════
-renderProducts('all');
-renderReviews();
-updateWaLinks();
-document.querySelector('.ann').textContent = DATA.announcement;
+async function refreshFromSheets() {
+  showToast('⏳ جاري التحديث من Sheets...');
+  const [products, reviews] = await Promise.all([fetchProducts(), fetchReviews()]);
+  DATA.products = products;
+  DATA.reviews = reviews;
+  renderProducts('all');
+  renderReviews();
+  renderAdminProducts();
+  renderAdminReviews();
+  renderAdminStats();
+  showToast('✅ تم التحديث!');
+}
+
+
+async function init() {
+  // اعرض skeleton أثناء التحميل
+  $('productsGrid').innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--muted)">⏳ جاري تحميل الساعات...</div>`;
+  $('reviewsGrid').innerHTML = '';
+
+  const [products, reviews] = await Promise.all([fetchProducts(), fetchReviews()]);
+  DATA.products = products;
+  DATA.reviews = reviews;
+
+  renderProducts('all');
+  renderReviews();
+  updateWaLinks();
+  document.querySelector('.ann').textContent = DATA.announcement;
+}
+
+init();
 
 // ═══════════════════════════════════════════
 // SECRET ADMIN OPEN (اضغط اللوجو 5 مرات)
