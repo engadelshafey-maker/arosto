@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#080808">
+<meta name="description" content="Arosto Watches — ساعات فاخرة بأفضل سعر في مصر. شحن مجاني ومعاينة قبل الدفع.">
+<title>Arosto Watches | أروستو للساعات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#080808;--bg2:#0f0f0f;--bg3:#161616;--bg4:#1d1d1d;
+  --wine:#5C0A18;--wine2:#7A1024;--wine3:#9B1830;
+  --gold:#C9A84C;--gold2:#E8C96A;--gold3:#A07830;
+  --silver:#A8B2BC;--silver2:#D0D8E0;
+  --white:#F0EDE8;--muted:#5a6372;--muted2:#8090A0;
+  --green:#22c55e;--red:#ef4444;
+  --border:rgba(255,255,255,0.06);--border2:rgba(255,255,255,0.10);
+  --border-gold:rgba(201,168,76,0.3);
+  --r:10px;--rl:16px;--rxl:24px;
+  --shadow:0 8px 40px rgba(0,0,0,0.6);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--white);font-family:'Tajawal',sans-serif;overflow-x:hidden;padding-bottom:max(70px,calc(70px + env(safe-area-inset-bottom)));min-height:100dvh}
+button,input,select,textarea{font-family:'Tajawal',sans-serif}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:var(--wine);border-radius:4px}
+
+/* ── ANN BAR ── */
+.ann{background:linear-gradient(90deg,var(--wine),var(--wine2),var(--wine));padding:9px 16px;text-align:center;font-size:.8rem;font-weight:500;letter-spacing:.02em}
+
+/* ── HEADER ── */
+header{position:sticky;top:0;z-index:800;background:rgba(8,8,8,.94);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:5px;flex-shrink:0}
+.logo span{color:var(--gold)}
+.header-right{display:flex;align-items:center;gap:10px}
+.cart-btn{position:relative;background:none;border:none;color:var(--white);cursor:pointer;font-size:1.3rem;padding:6px;-webkit-tap-highlight-color:transparent;display:flex;align-items:center;justify-content:center}
+.cart-count{position:absolute;top:0;right:0;background:var(--wine);color:#fff;font-size:.6rem;font-weight:700;width:17px;height:17px;border-radius:50%;display:flex;align-items:center;justify-content:center;transform:scale(0);transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
+.cart-count.show{transform:scale(1)}
+.search-btn{background:none;border:1px solid var(--border2);color:var(--muted2);cursor:pointer;padding:7px 12px;border-radius:50px;font-size:.78rem;display:flex;align-items:center;gap:6px;transition:all .2s;-webkit-tap-highlight-color:transparent}
+.search-btn:hover{border-color:var(--border-gold);color:var(--white)}
+
+/* ── HERO ── */
+.hero{position:relative;min-height:46vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:56px 24px 44px;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 65% 75% at 50% 55%,rgba(92,10,24,.5) 0%,transparent 70%);pointer-events:none}
+.hero-ring{position:absolute;width:340px;height:340px;border-radius:50%;border:1px solid rgba(201,168,76,.07);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+.hero-ring2{width:500px;height:500px;border-color:rgba(201,168,76,.04)}
+.hero-eyebrow{font-size:.72rem;letter-spacing:5px;text-transform:uppercase;color:var(--gold);margin-bottom:12px;font-weight:500}
+.hero h1{font-size:clamp(1.8rem,7vw,3.2rem);font-weight:900;line-height:1.2;margin-bottom:12px}
+.hero p{font-size:.93rem;color:var(--silver);max-width:460px;line-height:1.75}
+.hero-badges{display:flex;gap:8px;margin-top:22px;flex-wrap:wrap;justify-content:center}
+.hero-badge{font-size:.72rem;padding:5px 13px;border:1px solid var(--border-gold);border-radius:50px;color:var(--gold2);letter-spacing:.04em}
+
+/* ── TRUST STRIP ── */
+.trust{display:flex;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.trust::-webkit-scrollbar{display:none}
+.trust-item{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:13px 22px;border-left:1px solid var(--border);white-space:nowrap}
+.trust-item:last-child{border-right:1px solid var(--border)}
+.trust-item span{font-size:.78rem;color:var(--silver);font-weight:500}
+
+/* ── SEARCH OVERLAY ── */
+.search-overlay{position:fixed;inset:0;z-index:1200;background:rgba(0,0,0,.85);backdrop-filter:blur(10px);display:flex;flex-direction:column;align-items:center;padding-top:80px;opacity:0;pointer-events:none;transition:opacity .3s}
+.search-overlay.active{opacity:1;pointer-events:all}
+.search-box{width:min(560px,90vw);position:relative}
+.search-input{width:100%;background:var(--bg3);border:1px solid var(--border-gold);border-radius:var(--rl);padding:14px 48px 14px 16px;font-size:1rem;color:var(--white);outline:none;font-family:'Tajawal',sans-serif}
+.search-input::placeholder{color:var(--muted)}
+.search-close{position:absolute;left:12px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--muted2);font-size:1.2rem;cursor:pointer}
+.search-results{width:min(560px,90vw);margin-top:12px;display:flex;flex-direction:column;gap:8px;max-height:60vh;overflow-y:auto}
+.search-result-item{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:12px 14px;cursor:pointer;display:flex;align-items:center;gap:12px;transition:border-color .2s}
+.search-result-item:hover{border-color:var(--border-gold)}
+.search-result-img{width:50px;height:50px;border-radius:8px;object-fit:cover;flex-shrink:0}
+.search-result-name{font-size:.88rem;font-weight:600;margin-bottom:3px}
+.search-result-price{font-size:.8rem;color:var(--gold)}
+
+/* ── FILTERS ── */
+.filter-bar{padding:16px 14px 6px;max-width:1100px;margin:0 auto;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.filter-bar::-webkit-scrollbar{display:none}
+.filter-chip{flex:0 0 auto;background:none;border:1px solid var(--border2);color:var(--silver);padding:6px 16px;border-radius:50px;font-size:.78rem;font-weight:500;cursor:pointer;transition:all .2s;font-family:'Tajawal',sans-serif;-webkit-tap-highlight-color:transparent;white-space:nowrap}
+.filter-chip.active,.filter-chip:hover{background:var(--wine);border-color:var(--wine);color:var(--white)}
+
+/* ── PRODUCTS ── */
+.products-section{padding:16px 14px 20px;max-width:1100px;margin:0 auto}
+.section-header{text-align:center;margin-bottom:24px}
+.section-header h2{font-size:1.5rem;font-weight:700;margin-bottom:4px}
+.section-header p{font-size:.83rem;color:var(--muted);margin-bottom:8px}
+.divider{width:36px;height:2px;background:var(--gold);margin:0 auto;border-radius:2px}
+
+.products-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:580px){.products-grid{grid-template-columns:repeat(3,1fr);gap:16px}}
+@media(min-width:900px){.products-grid{grid-template-columns:repeat(4,1fr);gap:20px}}
+
+/* ── PRODUCT CARD ── */
+.product-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--rl);overflow:hidden;display:flex;flex-direction:column;transition:border-color .3s,transform .3s;position:relative;cursor:pointer}
+@media(hover:hover){.product-card:hover{border-color:var(--border-gold);transform:translateY(-3px)}}
+.product-img-wrap{position:relative;padding-top:105%;background:#101010;overflow:hidden}
+.product-img-wrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s}
+.img-hover{opacity:0}
+@media(hover:hover){.product-card:hover .img-main{opacity:0}.product-card:hover .img-hover{opacity:1}}
+.badge{position:absolute;top:9px;right:9px;background:var(--wine);color:#fff;padding:3px 9px;font-size:.65rem;border-radius:50px;font-weight:700;z-index:5;letter-spacing:.03em}
+.badge-gold{background:linear-gradient(135deg,var(--gold),var(--gold3));color:#1a0f00}
+.badge-new{background:#1d4ed8}
+.quick-buy{position:absolute;bottom:0;left:0;width:100%;background:rgba(92,10,24,.93);backdrop-filter:blur(4px);padding:9px;text-align:center;transform:translateY(100%);transition:transform .28s cubic-bezier(.16,1,.3,1);z-index:6;color:#fff;font-size:.76rem;font-weight:700;cursor:pointer;border:none;font-family:'Tajawal',sans-serif;letter-spacing:.04em;-webkit-tap-highlight-color:transparent}
+@media(hover:hover){.product-card:hover .quick-buy{transform:translateY(0)}}
+@media(hover:none){.quick-buy{position:static;transform:none;border-top:1px solid rgba(255,255,255,.07);padding:8px}}
+.wishlist-btn{position:absolute;top:9px;left:9px;background:rgba(0,0,0,.6);border:none;border-radius:50%;width:30px;height:30px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:.9rem;z-index:5;transition:transform .2s;-webkit-tap-highlight-color:transparent}
+.wishlist-btn:hover{transform:scale(1.15)}
+.wishlist-btn.active{color:#ef4444}
+.product-info{padding:11px 12px 13px;display:flex;flex-direction:column;gap:7px;flex:1}
+.product-title{font-size:.86rem;font-weight:500;color:var(--white);line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.stars{display:flex;align-items:center;gap:4px}
+.stars-icons{color:var(--gold);font-size:.75rem;letter-spacing:1px}
+.stars-count{font-size:.72rem;color:var(--muted2)}
+.product-price{display:flex;align-items:baseline;gap:6px}
+.current-price{font-size:1rem;font-weight:700;color:var(--white)}
+.old-price{font-size:.76rem;color:var(--muted);text-decoration:line-through}
+.save-badge{font-size:.68rem;color:var(--green);font-weight:600}
+.stock-bar{height:3px;background:var(--bg4);border-radius:2px;overflow:hidden}
+.stock-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--gold3),var(--gold))}
+.stock-text{font-size:.68rem;color:var(--muted2)}
+.add-cart-btn{background:transparent;border:1px solid rgba(255,255,255,.16);color:var(--silver2);padding:9px 8px;border-radius:8px;cursor:pointer;font-size:.78rem;font-weight:700;font-family:'Tajawal',sans-serif;transition:all .25s;width:100%;-webkit-tap-highlight-color:transparent;touch-action:manipulation;min-height:40px}
+.add-cart-btn:hover,.add-cart-btn:focus-visible{background:linear-gradient(135deg,var(--silver),#8090A0);color:#0a0a0a;border-color:transparent}
+.add-cart-btn:active{transform:scale(.97)}
+
+/* ── PRODUCT MODAL ── */
+.modal-overlay{position:fixed;inset:0;z-index:1100;background:rgba(0,0,0,.85);backdrop-filter:blur(8px);display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s}
+@media(min-width:640px){.modal-overlay{align-items:center}}
+.modal-overlay.active{opacity:1;pointer-events:all}
+.modal{background:var(--bg2);width:min(700px,100%);max-height:92dvh;border-radius:var(--rxl) var(--rxl) 0 0;overflow-y:auto;overflow-x:hidden;padding:0;transform:translateY(60px);transition:transform .35s cubic-bezier(.16,1,.3,1);scrollbar-width:thin}
+@media(min-width:640px){.modal{border-radius:var(--rxl);transform:scale(.95)}}
+.modal-overlay.active .modal{transform:translateY(0)}
+@media(min-width:640px){.modal-overlay.active .modal{transform:scale(1)}}
+.modal-handle{width:40px;height:4px;background:var(--border2);border-radius:2px;margin:12px auto 0;display:block}
+@media(min-width:640px){.modal-handle{display:none}}
+.modal-close{position:absolute;top:14px;left:14px;background:var(--bg4);border:none;color:var(--white);width:34px;height:34px;border-radius:50%;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:10;-webkit-tap-highlight-color:transparent}
+.modal-inner{position:relative}
+.modal-gallery{position:relative;background:#101010;overflow:hidden}
+.modal-gallery-main{width:100%;aspect-ratio:4/3;object-fit:cover}
+.modal-thumbs{display:flex;gap:8px;padding:10px 14px;overflow-x:auto;scrollbar-width:none}
+.modal-thumbs::-webkit-scrollbar{display:none}
+.modal-thumb{width:60px;height:60px;object-fit:cover;border-radius:8px;cursor:pointer;border:2px solid transparent;flex-shrink:0;transition:border-color .2s;opacity:.6;transition:all .2s}
+.modal-thumb.active,.modal-thumb:hover{border-color:var(--gold);opacity:1}
+.modal-body{padding:16px 16px 24px}
+.modal-badge-row{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.modal-badge{font-size:.68rem;padding:3px 10px;border-radius:50px;font-weight:700}
+.modal-badge-disc{background:var(--wine);color:#fff}
+.modal-badge-sell{background:linear-gradient(135deg,var(--gold),var(--gold3));color:#1a0f00}
+.modal-title{font-size:1.15rem;font-weight:700;line-height:1.35;margin-bottom:8px}
+.modal-stars{display:flex;align-items:center;gap:6px;margin-bottom:12px}
+.modal-price-row{display:flex;align-items:baseline;gap:10px;margin-bottom:14px}
+.modal-price{font-size:1.5rem;font-weight:900}
+.modal-old{font-size:.9rem;color:var(--muted);text-decoration:line-through}
+.modal-save{font-size:.8rem;color:var(--green);font-weight:600}
+.modal-divider{border:none;border-top:1px solid var(--border);margin:14px 0}
+.modal-desc{font-size:.88rem;color:var(--silver);line-height:1.75;margin-bottom:16px}
+.modal-specs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+.spec-item{background:var(--bg3);border-radius:var(--r);padding:10px 12px}
+.spec-label{font-size:.68rem;color:var(--muted2);margin-bottom:2px;font-weight:500;letter-spacing:.04em;text-transform:uppercase}
+.spec-val{font-size:.85rem;font-weight:600}
+.modal-actions{display:flex;gap:10px;margin-top:4px}
+.modal-wa-btn{flex:1;background:var(--wine);border:none;color:#fff;padding:13px;border-radius:var(--r);font-size:.88rem;font-weight:700;cursor:pointer;font-family:'Tajawal',sans-serif;transition:background .2s;-webkit-tap-highlight-color:transparent}
+.modal-wa-btn:hover{background:var(--wine2)}
+.modal-cart-btn{flex:1;background:linear-gradient(135deg,var(--gold3),var(--gold));border:none;color:#1a0f00;padding:13px;border-radius:var(--r);font-size:.88rem;font-weight:700;cursor:pointer;font-family:'Tajawal',sans-serif;transition:opacity .2s;-webkit-tap-highlight-color:transparent}
+.modal-cart-btn:hover{opacity:.88}
+
+/* ── REVIEWS ── */
+.reviews-section{padding:40px 16px 20px;max-width:900px;margin:0 auto}
+.reviews-grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:640px){.reviews-grid{grid-template-columns:repeat(2,1fr)}}
+.review-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--rl);padding:16px}
+.review-header{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.review-avatar{width:40px;height:40px;border-radius:50%;object-fit:cover;flex-shrink:0;border:2px solid var(--border2)}
+.review-avatar-placeholder{width:40px;height:40px;border-radius:50%;background:var(--wine);display:flex;align-items:center;justify-content:center;font-size:.9rem;font-weight:700;flex-shrink:0;color:#fff}
+.review-name{font-size:.88rem;font-weight:700;margin-bottom:2px}
+.review-product{font-size:.72rem;color:var(--muted2)}
+.review-stars{color:var(--gold);font-size:.8rem;margin-bottom:8px}
+.review-text{font-size:.84rem;color:var(--silver);line-height:1.65}
+.review-date{font-size:.7rem;color:var(--muted);margin-top:8px}
+.verified-badge{display:inline-flex;align-items:center;gap:3px;font-size:.68rem;color:var(--green);margin-top:6px;font-weight:600}
+
+/* ── FEATURES ── */
+.features-section{padding:44px 16px 24px;max-width:900px;margin:0 auto}
+.features-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:640px){.features-grid{grid-template-columns:repeat(4,1fr)}}
+.feature-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:18px 14px;text-align:center;transition:border-color .2s}
+.feature-card:hover{border-color:var(--border-gold)}
+.feature-icon{font-size:1.5rem;margin-bottom:8px;display:block}
+.feature-title{font-size:.8rem;font-weight:700;margin-bottom:4px}
+.feature-desc{font-size:.72rem;color:var(--muted);line-height:1.5}
+
+/* ── FAQ ── */
+.faq-section{padding:20px 16px 44px;max-width:700px;margin:0 auto}
+.faq-item{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:10px}
+.faq-trigger{width:100%;background:none;border:none;color:var(--white);font-family:'Tajawal',sans-serif;font-size:.9rem;font-weight:600;padding:15px 16px;text-align:right;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;-webkit-tap-highlight-color:transparent}
+.faq-arrow{flex-shrink:0;width:20px;height:20px;border:1px solid var(--muted);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.68rem;transition:transform .3s,background .3s;color:var(--muted)}
+.faq-item.open .faq-arrow{transform:rotate(180deg);background:var(--wine);border-color:var(--wine);color:#fff}
+.faq-body{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.faq-item.open .faq-body{max-height:300px}
+.faq-body p{padding:0 16px 15px;font-size:.84rem;color:var(--silver);line-height:1.7}
+
+/* ── CART DRAWER ── */
+.cart-overlay{position:fixed;inset:0;z-index:1050;background:rgba(0,0,0,.7);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .3s}
+.cart-overlay.active{opacity:1;pointer-events:all}
+.cart-drawer{position:fixed;top:0;left:0;height:100%;width:min(380px,100vw);background:var(--bg2);border-right:1px solid var(--border);z-index:1051;transform:translateX(-100%);transition:transform .35s cubic-bezier(.16,1,.3,1);display:flex;flex-direction:column;overflow:hidden}
+.cart-overlay.active .cart-drawer{transform:translateX(0)}
+.cart-header{padding:18px 16px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.cart-header h3{font-size:1.05rem;font-weight:700}
+.cart-close{background:none;border:none;color:var(--white);font-size:1.3rem;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cart-items{flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:12px;scrollbar-width:thin}
+.cart-empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--muted);gap:10px}
+.cart-empty-icon{font-size:3rem;opacity:.3}
+.cart-item{background:var(--bg3);border-radius:var(--r);padding:12px;display:flex;gap:10px;align-items:center}
+.cart-item-img{width:60px;height:60px;object-fit:cover;border-radius:8px;flex-shrink:0}
+.cart-item-info{flex:1;min-width:0}
+.cart-item-name{font-size:.82rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:4px}
+.cart-item-price{font-size:.88rem;color:var(--gold);font-weight:700}
+.cart-item-qty{display:flex;align-items:center;gap:8px;margin-top:6px}
+.qty-btn{background:var(--bg4);border:none;color:var(--white);width:26px;height:26px;border-radius:6px;cursor:pointer;font-size:.9rem;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent;transition:background .2s}
+.qty-btn:hover{background:var(--wine)}
+.qty-num{font-size:.85rem;font-weight:600;min-width:20px;text-align:center}
+.cart-remove{background:none;border:none;color:var(--muted2);cursor:pointer;font-size:.85rem;padding:4px;-webkit-tap-highlight-color:transparent;transition:color .2s;margin-right:auto}
+.cart-remove:hover{color:var(--red)}
+.cart-footer{padding:16px;border-top:1px solid var(--border)}
+.cart-total-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.cart-total-label{font-size:.88rem;color:var(--silver)}
+.cart-total-val{font-size:1.2rem;font-weight:700;color:var(--gold)}
+.cart-wa-btn{width:100%;background:var(--wine);border:none;color:#fff;padding:14px;border-radius:var(--r);font-size:.92rem;font-weight:700;cursor:pointer;font-family:'Tajawal',sans-serif;transition:background .2s;-webkit-tap-highlight-color:transparent;margin-bottom:8px}
+.cart-wa-btn:hover{background:var(--wine2)}
+.cart-clear{width:100%;background:none;border:1px solid var(--border2);color:var(--muted2);padding:10px;border-radius:var(--r);font-size:.8rem;font-weight:600;cursor:pointer;font-family:'Tajawal',sans-serif;transition:all .2s;-webkit-tap-highlight-color:transparent}
+.cart-clear:hover{border-color:var(--red);color:var(--red)}
+
+/* ── ADMIN PANEL ── */
+.admin-overlay{position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.92);backdrop-filter:blur(12px);display:flex;align-items:flex-start;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s;overflow-y:auto;padding:20px 16px 60px}
+.admin-overlay.active{opacity:1;pointer-events:all}
+.admin-panel{background:var(--bg2);width:min(660px,100%);border-radius:var(--rxl);border:1px solid var(--border-gold);padding:0;overflow:hidden}
+.admin-header{background:linear-gradient(135deg,var(--wine),var(--wine2));padding:18px 20px;display:flex;justify-content:space-between;align-items:center}
+.admin-header h2{font-size:1.1rem;font-weight:700}
+.admin-close{background:rgba(255,255,255,.15);border:none;color:#fff;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent}
+.admin-tabs{display:flex;border-bottom:1px solid var(--border)}
+.admin-tab{flex:1;background:none;border:none;color:var(--muted2);padding:13px 8px;font-size:.82rem;font-weight:600;cursor:pointer;font-family:'Tajawal',sans-serif;border-bottom:2px solid transparent;transition:all .2s;-webkit-tap-highlight-color:transparent}
+.admin-tab.active{color:var(--gold);border-color:var(--gold)}
+.admin-content{padding:18px 16px}
+.admin-section{display:none}
+.admin-section.active{display:block}
+.admin-label{display:block;font-size:.78rem;color:var(--muted2);margin-bottom:5px;font-weight:600;letter-spacing:.04em}
+.admin-input{width:100%;background:var(--bg3);border:1px solid var(--border2);border-radius:var(--r);padding:10px 12px;color:var(--white);font-size:.88rem;font-family:'Tajawal',sans-serif;outline:none;transition:border-color .2s;margin-bottom:12px}
+.admin-input:focus{border-color:var(--border-gold)}
+.admin-input::placeholder{color:var(--muted)}
+.admin-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.admin-select{width:100%;background:var(--bg3);border:1px solid var(--border2);border-radius:var(--r);padding:10px 12px;color:var(--white);font-size:.88rem;font-family:'Tajawal',sans-serif;outline:none;margin-bottom:12px;cursor:pointer}
+.admin-btn{background:linear-gradient(135deg,var(--wine),var(--wine2));border:none;color:#fff;padding:12px 20px;border-radius:var(--r);font-size:.88rem;font-weight:700;cursor:pointer;font-family:'Tajawal',sans-serif;transition:opacity .2s;-webkit-tap-highlight-color:transparent}
+.admin-btn:hover{opacity:.88}
+.admin-btn-ghost{background:none;border:1px solid var(--border2);color:var(--muted2);padding:9px 16px;border-radius:var(--r);font-size:.82rem;font-weight:600;cursor:pointer;font-family:'Tajawal',sans-serif;transition:all .2s;-webkit-tap-highlight-color:transparent}
+.admin-btn-ghost:hover{border-color:var(--red);color:var(--red)}
+.admin-products-list{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.admin-product-row{background:var(--bg3);border-radius:var(--r);padding:11px 13px;display:flex;align-items:center;gap:10px}
+.admin-product-row img{width:48px;height:48px;object-fit:cover;border-radius:7px;flex-shrink:0}
+.admin-row-info{flex:1;min-width:0}
+.admin-row-name{font-size:.82rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.admin-row-price{font-size:.78rem;color:var(--gold)}
+.admin-row-btns{display:flex;gap:6px;flex-shrink:0}
+.admin-edit-btn,.admin-del-btn{background:var(--bg4);border:none;color:var(--white);width:30px;height:30px;border-radius:7px;cursor:pointer;font-size:.85rem;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent;transition:background .2s}
+.admin-edit-btn:hover{background:var(--wine)}
+.admin-del-btn:hover{background:var(--red)}
+.admin-pass-form{display:flex;flex-direction:column;align-items:center;padding:30px 16px;gap:14px;text-align:center}
+.admin-pass-form p{font-size:.85rem;color:var(--silver);max-width:300px;line-height:1.6}
+.admin-pass-form h3{font-size:1.1rem;font-weight:700}
+.admin-pass-row{display:flex;gap:8px;width:100%;max-width:320px}
+.admin-pass-row .admin-input{margin-bottom:0;flex:1}
+.admin-info-card{background:var(--bg3);border-radius:var(--r);padding:14px 16px;margin-bottom:14px;border-right:3px solid var(--gold)}
+.admin-info-card h4{font-size:.85rem;font-weight:700;margin-bottom:4px;color:var(--gold2)}
+.admin-info-card p{font-size:.78rem;color:var(--silver);line-height:1.6}
+.admin-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.admin-stat{background:var(--bg3);border-radius:var(--r);padding:12px 10px;text-align:center}
+.admin-stat-val{font-size:1.3rem;font-weight:700;color:var(--gold)}
+.admin-stat-label{font-size:.68rem;color:var(--muted2);margin-top:2px}
+
+/* ── FOOTER ── */
+footer{background:#050505;border-top:1px solid var(--border);padding:28px 20px;text-align:center}
+.footer-logo{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:5px;display:block;margin-bottom:10px}
+.footer-logo span{color:var(--gold)}
+footer p{font-size:.76rem;color:var(--muted);margin-bottom:4px;line-height:1.7}
+footer a{color:var(--gold)}
+.footer-links{display:flex;justify-content:center;gap:16px;margin:12px 0}
+.footer-links a{font-size:.76rem;color:var(--muted2);transition:color .2s}
+.footer-links a:hover{color:var(--gold)}
+
+/* ── MOBILE NAV ── */
+.mobile-nav{position:fixed;bottom:0;left:0;width:100%;background:rgba(8,8,8,.96);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:10px 0;padding-bottom:max(10px,env(safe-area-inset-bottom));z-index:900}
+@media(min-width:768px){.mobile-nav{display:none}body{padding-bottom:0}}
+.nav-btn{display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--muted);text-decoration:none;font-size:.66rem;font-weight:600;background:none;border:none;font-family:'Tajawal',sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;padding:4px 10px;transition:color .2s;position:relative}
+.nav-btn:hover,.nav-btn.nav-active{color:var(--white)}
+.nav-btn.nav-wa{color:#25D366}
+.nav-icon{font-size:1.25rem;line-height:1}
+
+/* ── WA FLOAT (DESKTOP) ── */
+.wa-float{position:fixed;bottom:26px;left:26px;width:52px;height:52px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;box-shadow:0 4px 20px rgba(37,211,102,.35);cursor:pointer;z-index:800;transition:transform .2s;text-decoration:none}
+.wa-float:hover{transform:scale(1.08)}
+@media(max-width:767px){.wa-float{display:none}}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:82px;left:50%;transform:translateX(-50%) translateY(12px);background:var(--bg3);border:1px solid var(--border-gold);color:var(--gold2);padding:9px 20px;border-radius:50px;font-size:.8rem;font-weight:600;opacity:0;transition:all .3s;z-index:999;white-space:nowrap;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(min-width:768px){.toast{bottom:26px}}
+
+/* ── SKELETON ── */
+@keyframes sk{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.product-img-wrap::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#101010 25%,#1a1a1a 50%,#101010 75%);background-size:200% 100%;animation:sk 1.8s infinite;z-index:0}
+.product-img-wrap img{z-index:1}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeInUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.product-card{animation:fadeInUp .4s ease both}
+.product-card:nth-child(2){animation-delay:.06s}
+.product-card:nth-child(3){animation-delay:.12s}
+.product-card:nth-child(4){animation-delay:.18s}
+</style>
+</head>
+<body>
+
+<div class="ann">🔥 بمناسبة الإطلاق: شحن مجاني لأول 50 طلب + معاينة الساعة قبل الدفع!</div>
+
+<header>
+  <div style="width:80px;display:flex;align-items:center;gap:8px">
+    <button class="search-btn" id="openSearch" aria-label="بحث">🔍 <span style="font-size:.75rem">بحث</span></button>
+  </div>
+  <div class="logo" id="secretLogo" style="cursor:default">ARO<span>S</span>TO</div>
+  <div class="header-right">
+    <button class="cart-btn" id="cartToggle" aria-label="السلة">
+      🛒
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+    <button class="search-btn" id="adminToggle" aria-label="لوحة التحكم" style="opacity:0;pointer-events:none;width:0;padding:0;border:none;overflow:hidden">⚙️</button>
+  </div>
+</header>
+
+<!-- SEARCH OVERLAY -->
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-box">
+    <input class="search-input" id="searchInput" placeholder="ابحث عن ساعة..." type="search" autocomplete="off">
+    <button class="search-close" id="closeSearch">✕</button>
+  </div>
+  <div class="search-results" id="searchResults"></div>
+</div>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-ring"></div>
+  <div class="hero-ring hero-ring2"></div>
+  <p class="hero-eyebrow">Collection 2026</p>
+  <h1>الوقار الذي<br>يستحق معصمك</h1>
+  <p>ساعات Arosto — شياكة حقيقية بسعر عادل. مصنوعة لمن يعرف الفرق.</p>
+  <div class="hero-badges">
+    <span class="hero-badge">🚚 شحن مجاني</span>
+    <span class="hero-badge">👁️ معاينة قبل الدفع</span>
+    <span class="hero-badge">✨ ضمان الجودة</span>
+    <span class="hero-badge">↩️ استرجاع 7 أيام</span>
+  </div>
+  <div style="display:flex;gap:10px;margin-top:18px;justify-content:center">
+    <a href="https://www.instagram.com/arosto2026?igsh=MWlhY3dsN3ZvOG9ldw==" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:6px;background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);color:#fff;padding:7px 16px;border-radius:50px;font-size:.76rem;font-weight:700;text-decoration:none">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      @arosto2026
+    </a>
+    <a href="https://www.tiktok.com/@arosto823?_r=1&_t=ZS-96eYRMiOmge" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#fff;padding:7px 16px;border-radius:50px;font-size:.76rem;font-weight:700;text-decoration:none">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.76a4.85 4.85 0 01-1.01-.07z"/></svg>
+      @arosto823
+    </a>
+  </div>
+</section>
+
+<div class="trust">
+  <div class="trust-item">🔒<span>دفع آمن عند الاستلام</span></div>
+  <div class="trust-item">📦<span>علبة هدايا فاخرة مجانية</span></div>
+  <div class="trust-item">↩️<span>استرجاع خلال 7 أيام</span></div>
+  <div class="trust-item">⚡<span>توصيل خلال 48 ساعة</span></div>
+  <div class="trust-item">⭐<span>+500 عميل سعيد</span></div>
+</div>
+
+<div class="filter-bar" id="filterBar">
+  <button class="filter-chip active" data-cat="all">الكل</button>
+  <button class="filter-chip" data-cat="classic">كلاسيكية</button>
+  <button class="filter-chip" data-cat="chrono">كرونوغراف</button>
+  <button class="filter-chip" data-cat="sport">رياضية</button>
+  <button class="filter-chip" data-cat="gold">ذهبية</button>
+</div>
+
+<section class="products-section" id="products">
+  <div class="section-header">
+    <h2>أحدث الساعات المتاحة</h2>
+    <p>كل قطعة مختارة بعناية — لأن معصمك يستاهل الأحسن</p>
+    <div class="divider"></div>
+  </div>
+  <div class="products-grid" id="productsGrid"></div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews-section" id="reviews">
+  <div class="section-header">
+    <h2>ماذا قال عملاؤنا</h2>
+    <p>آراء حقيقية من عملاء حقيقيين</p>
+    <div class="divider"></div>
+  </div>
+  <div class="reviews-grid" id="reviewsGrid"></div>
+</section>
+
+<!-- FEATURES -->
+<section class="features-section">
+  <div class="section-header">
+    <h2>ليه Arosto؟</h2>
+    <div class="divider"></div>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card"><span class="feature-icon">👁️</span><div class="feature-title">شوف قبل تدفع</div><div class="feature-desc">افتح الطرد وعاين الساعة — لو مش عاجبك مش هتدفع</div></div>
+    <div class="feature-card"><span class="feature-icon">📦</span><div class="feature-title">علبة هدايا فاخرة</div><div class="feature-desc">كل ساعة جوا علبة قطيفة / خشبية جاهزة للهدية</div></div>
+    <div class="feature-card"><span class="feature-icon">🚚</span><div class="feature-title">توصيل سريع</div><div class="feature-desc">خلال 24-48 ساعة لكل محافظات مصر</div></div>
+    <div class="feature-card"><span class="feature-icon">🔄</span><div class="feature-title">استرجاع مضمون</div><div class="feature-desc">مش راضي؟ مشكلة تتحل خلال 7 أيام بدون تعقيد</div></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section" id="faq">
+  <div class="section-header"><h2>أسئلة شايلها في بالك؟</h2><div class="divider"></div></div>
+  <div class="faq-item"><button class="faq-trigger"><span>هل ممكن أعاين الساعة قبل الدفع؟</span><span class="faq-arrow">▾</span></button><div class="faq-body"><p>طبعاً! ده حقك مع Arosto. افتح الطرد، عاين الساعة واقفلها على إيدك، ولو مش عاجبك متدفعش للمندوب غير مصاريف الشحن بس.</p></div></div>
+  <div class="faq-item"><button class="faq-trigger"><span>الساعة بتيجي في علبة؟</span><span class="faq-arrow">▾</span></button><div class="faq-body"><p>أيوه! كل ساعة بتوصلك جوا علبة قطيفة أو خشبية فخمة مبطنة. مثالية لو هتقدمها هدية — مش محتاج تلف حاجة تاني.</p></div></div>
+  <div class="faq-item"><button class="faq-trigger"><span>الساعات أصلية ولا تقليد؟</span><span class="faq-arrow">▾</span></button><div class="faq-body"><p>Arosto براند مستقل — مش تقليد لحد. الساعات مصنوعة بخامات عالية ومراجعة قبل الشحن. بنبيع جودة حقيقية بسعر عادل.</p></div></div>
+  <div class="faq-item"><button class="faq-trigger"><span>إيه طرق الدفع المتاحة؟</span><span class="faq-arrow">▾</span></button><div class="faq-body"><p>الدفع عند الاستلام (كاش). ومتاح برضو إنستا باي أو فودافون كاش بالتنسيق معانا على واتساب.</p></div></div>
+</section>
+
+<footer>
+  <span class="footer-logo">ARO<span>S</span>TO</span>
+  <p>الأناقة مش رفاهية — دي حق لكل واحد.</p>
+  <div class="footer-links">
+    <a href="#products">الساعات</a>
+    <a href="#reviews">التقييمات</a>
+    <a href="#faq">الأسئلة</a>
+    <a id="footer-wa" href="#">واتساب</a>
+  </div>
+  <div style="display:flex;gap:14px;justify-content:center;margin-top:16px">
+    <a href="https://www.instagram.com/arosto2026?igsh=MWlhY3dsN3ZvOG9ldw==" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:7px;background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);color:#fff;padding:8px 18px;border-radius:50px;font-size:.8rem;font-weight:700;text-decoration:none">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      إنستجرام
+    </a>
+    <a href="https://www.tiktok.com/@arosto823?_r=1&_t=ZS-96eYRMiOmge" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:7px;background:#010101;border:1px solid rgba(255,255,255,.15);color:#fff;padding:8px 18px;border-radius:50px;font-size:.8rem;font-weight:700;text-decoration:none">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.76a4.85 4.85 0 01-1.01-.07z"/></svg>
+      تيك توك
+    </a>
+  </div>
+  <p style="margin-top:14px">© 2026 Arosto Watches — جميع الحقوق محفوظة</p>
+</footer>
+
+<!-- PRODUCT MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="productModal">
+    <span class="modal-handle"></span>
+    <div class="modal-inner">
+      <button class="modal-close" id="modalClose">✕</button>
+      <div class="modal-gallery">
+        <img class="modal-gallery-main" id="modalMainImg" src="" alt="">
+        <div class="modal-thumbs" id="modalThumbs"></div>
+      </div>
+      <div class="modal-body">
+        <div class="modal-badge-row" id="modalBadges"></div>
+        <h2 class="modal-title" id="modalTitle"></h2>
+        <div class="modal-stars" id="modalStars"></div>
+        <div class="modal-price-row">
+          <span class="modal-price" id="modalPrice"></span>
+          <span class="modal-old" id="modalOld"></span>
+          <span class="modal-save" id="modalSave"></span>
+        </div>
+        <hr class="modal-divider">
+        <p class="modal-desc" id="modalDesc"></p>
+        <div class="modal-specs" id="modalSpecs"></div>
+        <div class="modal-actions">
+          <button class="modal-wa-btn" id="modalWa">💬 اطلب على واتساب</button>
+          <button class="modal-cart-btn" id="modalAddCart">🛒 أضف للسلة</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CART DRAWER -->
+<div class="cart-overlay" id="cartOverlay">
+  <div class="cart-drawer">
+    <div class="cart-header">
+      <h3>🛒 السلة</h3>
+      <button class="cart-close" id="cartClose">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer" id="cartFooter" style="display:none">
+      <div class="cart-total-row">
+        <span class="cart-total-label">الإجمالي</span>
+        <span class="cart-total-val" id="cartTotal">0 ج.م</span>
+      </div>
+      <button class="cart-wa-btn" id="cartWaBtn">💬 أكمل الطلب على واتساب</button>
+      <button class="cart-clear" id="cartClear">🗑️ مسح السلة</button>
+    </div>
+  </div>
+</div>
+
+<!-- BACK TO STORE BANNER -->
+<div id="backBanner" style="display:none;position:fixed;top:0;left:0;right:0;z-index:900;background:linear-gradient(90deg,#25D366,#1da851);padding:12px 16px;text-align:center;color:#fff;font-size:.88rem;font-weight:700;box-shadow:0 3px 16px rgba(0,0,0,.4)">
+  👋 ارجع للمتجر وكمل تصفح الساعات &nbsp;
+  <button onclick="document.getElementById('backBanner').style.display='none'" style="background:rgba(255,255,255,.22);border:none;color:#fff;padding:5px 14px;border-radius:50px;font-size:.8rem;font-weight:700;cursor:pointer;font-family:'Tajawal',sans-serif;margin-right:6px">✕ أغلق</button>
+</div>
+
+<!-- ADMIN PANEL -->
+<div class="admin-overlay" id="adminOverlay">
+  <div class="admin-panel">
+    <div class="admin-header">
+      <h2>⚙️ لوحة تحكم Arosto</h2>
+      <button class="admin-close" id="adminClose">✕</button>
+    </div>
+    <div id="adminAuth">
+      <div class="admin-pass-form">
+        <div style="font-size:2rem">🔐</div>
+        <h3>ادخل كلمة السر</h3>
+        <p>لوحة التحكم خاصة بأنت وصاحبك بس.</p>
+        <div class="admin-pass-row">
+          <input class="admin-input" type="password" id="adminPassInput" placeholder="كلمة السر...">
+          <button class="admin-btn" id="adminLogin">دخول</button>
+        </div>
+      </div>
+    </div>
+    <div id="adminMain" style="display:none">
+      <div class="admin-tabs">
+        <button class="admin-tab active" data-tab="addProduct">➕ إضافة</button>
+        <button class="admin-tab" data-tab="manageProducts">📦 إدارة</button>
+        <button class="admin-tab" data-tab="manageReviews">⭐ تقييمات</button>
+        <button class="admin-tab" data-tab="settings">⚙️ إعدادات</button>
+      </div>
+      <div class="admin-content">
+
+        <!-- ADD PRODUCT -->
+        <div class="admin-section active" id="tabAddProduct">
+          <div class="admin-info-card">
+            <h4>إضافة ساعة جديدة</h4>
+            <p>اكتب البيانات وضغط "أضف الساعة" — هتظهر فوراً على المتجر بدون ما تلمس كود.</p>
+          </div>
+          <label class="admin-label">اسم الساعة</label>
+          <input class="admin-input" id="ap-name" placeholder="مثال: ساعة Arosto Elite - ذهبية فاخرة">
+          <label class="admin-label">وصف مختصر</label>
+          <input class="admin-input" id="ap-desc" placeholder="مثال: ساعة كلاسيكية بحركة يابانية دقيقة وحزام جلد طبيعي">
+          <div class="admin-row">
+            <div>
+              <label class="admin-label">السعر الحالي (ج.م)</label>
+              <input class="admin-input" id="ap-price" type="number" placeholder="750">
+            </div>
+            <div>
+              <label class="admin-label">السعر القديم (ج.م)</label>
+              <input class="admin-input" id="ap-old" type="number" placeholder="1000">
+            </div>
+          </div>
+          <div class="admin-row">
+            <div>
+              <label class="admin-label">الفئة</label>
+              <select class="admin-select" id="ap-cat">
+                <option value="classic">كلاسيكية</option>
+                <option value="chrono">كرونوغراف</option>
+                <option value="sport">رياضية</option>
+                <option value="gold">ذهبية</option>
+              </select>
+            </div>
+            <div>
+              <label class="admin-label">الشارة</label>
+              <select class="admin-select" id="ap-badge">
+                <option value="new">جديد</option>
+                <option value="hot">الأكثر مبيعاً</option>
+                <option value="sale">خصم</option>
+                <option value="">بدون شارة</option>
+              </select>
+            </div>
+          </div>
+          <div class="admin-row">
+            <div>
+              <label class="admin-label">المخزون (عدد)</label>
+              <input class="admin-input" id="ap-stock" type="number" placeholder="10">
+            </div>
+            <div>
+              <label class="admin-label">التقييم (1-5)</label>
+              <input class="admin-input" id="ap-rating" type="number" min="1" max="5" step="0.1" placeholder="4.8">
+            </div>
+          </div>
+          <label class="admin-label">رابط الصورة الرئيسية</label>
+          <input class="admin-input" id="ap-img1" placeholder="https://...">
+          <label class="admin-label">رابط صورة 2 (اختياري)</label>
+          <input class="admin-input" id="ap-img2" placeholder="https://...">
+          <label class="admin-label">رابط صورة 3 (اختياري)</label>
+          <input class="admin-input" id="ap-img3" placeholder="https://...">
+          <hr style="border-color:var(--border);margin:12px 0">
+          <p style="font-size:.76rem;color:var(--muted2);margin-bottom:10px">مواصفات إضافية (اختياري)</p>
+          <div class="admin-row">
+            <div><label class="admin-label">نوع الحركة</label><input class="admin-input" id="ap-spec1" placeholder="كوارتز ياباني"></div>
+            <div><label class="admin-label">مادة الحزام</label><input class="admin-input" id="ap-spec2" placeholder="جلد طبيعي"></div>
+          </div>
+          <div class="admin-row">
+            <div><label class="admin-label">مقاومة الماء</label><input class="admin-input" id="ap-spec3" placeholder="30 متر"></div>
+            <div><label class="admin-label">قطر الساعة</label><input class="admin-input" id="ap-spec4" placeholder="42 مم"></div>
+          </div>
+          <button class="admin-btn" id="apSubmit" style="width:100%;padding:13px;font-size:.92rem">➕ أضف الساعة للمتجر</button>
+        </div>
+
+        <!-- MANAGE PRODUCTS -->
+        <div class="admin-section" id="tabManageProducts">
+          <div class="admin-stats" id="adminStats"></div>
+          <div class="admin-products-list" id="adminProductsList"></div>
+        </div>
+
+        <!-- MANAGE REVIEWS -->
+        <div class="admin-section" id="tabManageReviews">
+          <div class="admin-info-card">
+            <h4>إضافة تقييم عميل</h4>
+            <p>أضف تقييمات العملاء الحقيقيين هنا — بتظهر على المتجر فوراً.</p>
+          </div>
+          <label class="admin-label">اسم العميل</label>
+          <input class="admin-input" id="rv-name" placeholder="أحمد محمد">
+          <div class="admin-row">
+            <div>
+              <label class="admin-label">التقييم</label>
+              <select class="admin-select" id="rv-stars">
+                <option value="5">⭐⭐⭐⭐⭐ — 5 نجوم</option>
+                <option value="4">⭐⭐⭐⭐ — 4 نجوم</option>
+                <option value="3">⭐⭐⭐ — 3 نجوم</option>
+              </select>
+            </div>
+            <div>
+              <label class="admin-label">المنتج</label>
+              <input class="admin-input" id="rv-product" placeholder="ساعة Arosto كلاسيكية">
+            </div>
+          </div>
+          <label class="admin-label">نص التقييم</label>
+          <input class="admin-input" id="rv-text" placeholder="الساعة جميلة جداً وصلت بسرعة...">
+          <label class="admin-label">المحافظة</label>
+          <input class="admin-input" id="rv-city" placeholder="القاهرة">
+          <button class="admin-btn" id="rvSubmit" style="width:100%;padding:13px">➕ أضف التقييم</button>
+          <hr style="border-color:var(--border);margin:16px 0">
+          <div id="adminReviewsList" style="display:flex;flex-direction:column;gap:8px"></div>
+        </div>
+
+        <!-- SETTINGS -->
+        <div class="admin-section" id="tabSettings">
+          <div class="admin-info-card">
+            <h4>إعدادات المتجر</h4>
+            <p>عدّل رقم الواتساب وكلمة السر من هنا. التغييرات بتتحفظ تلقائياً.</p>
+          </div>
+          <label class="admin-label">رقم الواتساب (بالصيغة الدولية)</label>
+          <input class="admin-input" id="set-phone" placeholder="201279597662">
+          <label class="admin-label">نص شريط الإعلان</label>
+          <input class="admin-input" id="set-ann" placeholder="🔥 بمناسبة الإطلاق...">
+          <label class="admin-label">تغيير كلمة السر</label>
+          <input class="admin-input" type="password" id="set-pass" placeholder="كلمة السر الجديدة">
+          <button class="admin-btn" id="saveSettings" style="width:100%;padding:13px">💾 حفظ الإعدادات</button>
+          <hr style="border-color:var(--border);margin:16px 0">
+          <button class="admin-btn-ghost" id="resetData" style="width:100%">🗑️ حذف كل البيانات (استعادة الافتراضي)</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener">💬</a>
+<nav class="mobile-nav">
+  <a href="#products" class="nav-btn"><span class="nav-icon">⌚</span>الساعات</a>
+  <button class="nav-btn nav-wa" id="mobWa"><span class="nav-icon">💬</span>واتساب</button>
+  <button class="nav-btn" id="mobCart"><span class="nav-icon">🛒</span>السلة</button>
+  <a href="#faq" class="nav-btn"><span class="nav-icon">❓</span>الأسئلة</a>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script>
+// ═══════════════════════════════════════════
+// DATA STORE — LocalStorage
+// ═══════════════════════════════════════════
+const STORE_KEY = 'arosto_data';
+
+const DEFAULT_DATA = {
+  phone: '201279597662',
+  password: 'arosto2026',
+  announcement: '🔥 بمناسبة الإطلاق: شحن مجاني لأول 50 طلب + معاينة الساعة قبل الدفع!',
+  products: [
+    {id:1,name:'ساعة Arosto الكلاسيكية — سير جلد أسود',desc:'ساعة كلاسيكية بحركة يابانية دقيقة وحزام جلد طبيعي أسود. مثالية للمناسبات الرسمية والعمل.',price:650,old:850,cat:'classic',badge:'sale',stock:12,rating:4.8,reviews:47,imgs:['https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=700&q=80','https://images.unsplash.com/photo-1612817159949-195b6eb9e31a?w=700&q=80'],specs:{movement:'كوارتز ياباني',strap:'جلد طبيعي',water:'30 متر',size:'40 مم'}},
+    {id:2,name:'ساعة Arosto Chronograph — معدن فضي فاخر',desc:'كرونوغراف فضي أنيق بحركة متعددة الوظائف. مصنوع من الفولاذ المقاوم للصدأ بتشطيب احترافي.',price:950,old:1300,cat:'chrono',badge:'hot',stock:8,rating:4.9,reviews:83,imgs:['https://images.unsplash.com/photo-1547996160-81dfa63595aa?w=700&q=80','https://images.unsplash.com/photo-1539874754764-5a96559165b0?w=700&q=80'],specs:{movement:'كوارتز متعدد',strap:'فولاذ مقاوم',water:'50 متر',size:'43 مم'}},
+    {id:3,name:'ساعة Arosto Elite — ذهبية كلاسيك',desc:'إطلالة ملكية بلون ذهبي دافئ. مينا بيضاء ناصعة وعقارب ذهبية. لمن يبحث عن التميز.',price:1100,old:1500,cat:'gold',badge:'new',stock:5,rating:4.7,reviews:31,imgs:['https://images.unsplash.com/photo-1508057198894-247b23fe5ade?w=700&q=80','https://images.unsplash.com/photo-1495704907664-81f74a7efd9b?w=700&q=80'],specs:{movement:'كوارتز ياباني',strap:'جلد بني فاخر',water:'30 متر',size:'41 مم'}},
+    {id:4,name:'ساعة Arosto Sport — أسود رياضي بريمييم',desc:'تصميم رياضي عصري بلون أسود متكامل. خفيفة الوزن ومريحة على المعصم طوال اليوم.',price:780,old:980,cat:'sport',badge:'',stock:15,rating:4.6,reviews:56,imgs:['https://images.unsplash.com/photo-1627386629098-e6fb27c8d7a5?w=700&q=80','https://images.unsplash.com/photo-1600003263720-95b45a86035d?w=700&q=80'],specs:{movement:'كوارتز',strap:'سيليكون فاخر',water:'100 متر',size:'44 مم'}}
+  ],
+  reviews: [
+    {id:1,name:'أحمد محمد',city:'القاهرة',stars:5,product:'Arosto Chronograph',text:'الساعة جميلة جداً وصلت في يومين بس، العلبة كانت فخمة جداً وقدمتها هدية لأبويا وانبسط بيها جداً.'},
+    {id:2,name:'محمود علي',city:'الإسكندرية',stars:5,product:'Arosto كلاسيكية',text:'السعر ممتاز جداً مقارنة بالجودة، عاينت الساعة قبل ما أدفع وكانت تستاهل كل قرش، هينصح بيها للجميع.'},
+    {id:3,name:'كريم سامي',city:'الجيزة',stars:5,product:'Arosto Elite ذهبية',text:'من أحسن المشتريات اللي عملتها أونلاين، الساعة أحسن من التصوير بكتير وبتلفت النظر كتير في الشغل.'},
+    {id:4,name:'عمر خالد',city:'المنصورة',stars:4,product:'Arosto Sport',text:'ساعة رياضية ممتازة، تصميمها شيك وخفيفة جداً. التوصيل كان سريع والتعامل كان محترم.'}
+  ]
+};
+
+function loadData() {
+  try {
+    const d = localStorage.getItem(STORE_KEY);
+    if (!d) return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    const parsed = JSON.parse(d);
+    // merge defaults for missing keys
+    return {...DEFAULT_DATA, ...parsed, products: parsed.products || DEFAULT_DATA.products, reviews: parsed.reviews || DEFAULT_DATA.reviews};
+  } catch(e) { return JSON.parse(JSON.stringify(DEFAULT_DATA)); }
+}
+
+function saveData(d) {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(d)); } catch(e){}
+}
+
+let DATA = loadData();
+let cart = [];
+let currentProduct = null;
+let adminAuthed = false;
+
+// ═══════════════════════════════════════════
+// UTILS
+// ═══════════════════════════════════════════
+function $(id){ return document.getElementById(id) }
+function starsHtml(r){ return '⭐'.repeat(Math.round(r)) }
+function waUrl(msg){ return `https://wa.me/${DATA.phone}?text=${encodeURIComponent(msg)}`; }
+function showToast(msg){ const t=$('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2600); }
+
+// ═══════════════════════════════════════════
+// RENDER PRODUCTS
+// ═══════════════════════════════════════════
+function badgeHtml(b){
+  if(!b) return '';
+  const map={hot:'badge-gold',new:'badge-new',sale:''};
+  const lbl={hot:'الأكثر مبيعاً',new:'جديد',sale:'خصم'};
+  return `<span class="badge ${map[b]||''}">${lbl[b]||b}</span>`;
+}
+
+function renderProducts(filter='all'){
+  const grid = $('productsGrid');
+  const prods = filter==='all' ? DATA.products : DATA.products.filter(p=>p.cat===filter);
+  if(!prods.length){ grid.innerHTML='<p style="text-align:center;color:var(--muted);padding:40px 0;grid-column:1/-1">لا توجد ساعات في هذه الفئة حالياً</p>'; return; }
+  grid.innerHTML = prods.map((p,i)=>{
+    const disc = p.old ? Math.round((p.old-p.price)/p.old*100) : 0;
+    const stockPct = Math.min(100,Math.round((p.stock/20)*100));
+    const imgs = p.imgs||[];
+    return `
+    <div class="product-card" data-id="${p.id}" style="animation-delay:${i*0.07}s">
+      <div class="product-img-wrap">
+        ${badgeHtml(p.badge)}
+        <button class="wishlist-btn" data-id="${p.id}" onclick="toggleWishlist(event,${p.id})">🤍</button>
+        ${imgs[0]?`<img class="img-main" src="${imgs[0]}" alt="${p.name}" loading="lazy"><img class="img-hover" src="${imgs[1]||imgs[0]}" alt="${p.name}" loading="lazy">`:'<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:2rem">⌚</div>'}
+        <button class="quick-buy" onclick="quickBuyWa(event,${p.id})">⚡ شراء سريع بواتساب</button>
+      </div>
+      <div class="product-info">
+        <h3 class="product-title">${p.name}</h3>
+        <div class="stars">
+          <span class="stars-icons">${starsHtml(p.rating||4.8)}</span>
+          <span class="stars-count">(${p.reviews||0})</span>
+        </div>
+        <div class="product-price">
+          <span class="current-price">${p.price.toLocaleString()} ج.م</span>
+          ${p.old?`<span class="old-price">${p.old.toLocaleString()} ج.م</span>`:''}
+          ${disc?`<span class="save-badge">وفّر ${disc}%</span>`:''}
+        </div>
+        ${p.stock<10?`<div><div class="stock-bar"><div class="stock-fill" style="width:${stockPct}%"></div></div><span class="stock-text">باقي ${p.stock} قطع فقط!</span></div>`:''}
+        <button class="add-cart-btn" onclick="addToCart(event,${p.id})">🛒 أضف للسلة</button>
+      </div>
+    </div>`;
+  }).join('');
+  grid.querySelectorAll('.product-card').forEach(card=>{
+    card.addEventListener('click', e=>{
+      if(e.target.closest('button')||e.target.closest('.quick-buy')) return;
+      openModal(+card.dataset.id);
+    });
+  });
+}
+
+// ═══════════════════════════════════════════
+// FILTERS
+// ═══════════════════════════════════════════
+document.querySelectorAll('.filter-chip').forEach(chip=>{
+  chip.addEventListener('click',function(){
+    document.querySelectorAll('.filter-chip').forEach(c=>c.classList.remove('active'));
+    this.classList.add('active');
+    renderProducts(this.dataset.cat);
+  });
+});
+
+// ═══════════════════════════════════════════
+// WISHLIST
+// ═══════════════════════════════════════════
+let wishlist = new Set(JSON.parse(localStorage.getItem('arosto_wish')||'[]'));
+function toggleWishlist(e,id){
+  e.stopPropagation();
+  const btn = e.currentTarget;
+  if(wishlist.has(id)){ wishlist.delete(id); btn.textContent='🤍'; btn.classList.remove('active'); showToast('تم الإزالة من المفضلة'); }
+  else{ wishlist.add(id); btn.textContent='❤️'; btn.classList.add('active'); showToast('❤️ تم الإضافة للمفضلة!'); }
+  localStorage.setItem('arosto_wish',JSON.stringify([...wishlist]));
+}
+
+// ═══════════════════════════════════════════
+// PRODUCT MODAL
+// ═══════════════════════════════════════════
+function openModal(id){
+  const p = DATA.products.find(x=>x.id===id);
+  if(!p) return;
+  currentProduct = p;
+  const imgs = p.imgs||[];
+  $('modalMainImg').src = imgs[0]||'';
+  $('modalMainImg').alt = p.name;
+  const thumbs = imgs.map((src,i)=>`<img class="modal-thumb ${i===0?'active':''}" src="${src}" alt="" loading="lazy" onclick="switchModalImg(this,'${src}')">`).join('');
+  $('modalThumbs').innerHTML = thumbs;
+  $('modalThumbs').style.display = imgs.length>1?'flex':'none';
+  const disc = p.old?Math.round((p.old-p.price)/p.old*100):0;
+  $('modalBadges').innerHTML = [
+    disc?`<span class="modal-badge modal-badge-disc">خصم ${disc}%</span>`:'',
+    p.badge==='hot'?'<span class="modal-badge modal-badge-sell">الأكثر مبيعاً</span>':''
+  ].join('');
+  $('modalTitle').textContent = p.name;
+  $('modalStars').innerHTML = `<span style="color:var(--gold);font-size:.85rem">${starsHtml(p.rating||4.8)}</span><span style="font-size:.8rem;color:var(--muted2);margin-right:4px">${p.rating||4.8} (${p.reviews||0} تقييم)</span>`;
+  $('modalPrice').textContent = p.price.toLocaleString()+' ج.م';
+  $('modalOld').textContent = p.old?p.old.toLocaleString()+' ج.م':'';
+  $('modalSave').textContent = disc?`وفّر ${disc}%`:'';
+  $('modalDesc').textContent = p.desc||'';
+  const specs = p.specs||{};
+  const specLabels = {movement:'الحركة',strap:'الحزام',water:'مقاومة الماء',size:'القطر'};
+  $('modalSpecs').innerHTML = Object.entries(specs).filter(([,v])=>v).map(([k,v])=>`<div class="spec-item"><div class="spec-label">${specLabels[k]||k}</div><div class="spec-val">${v}</div></div>`).join('');
+  $('modalOverlay').classList.add('active');
+  document.body.style.overflow='hidden';
+}
+
+function switchModalImg(el,src){
+  $('modalMainImg').src=src;
+  document.querySelectorAll('.modal-thumb').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function closeModal(){
+  $('modalOverlay').classList.remove('active');
+  document.body.style.overflow='';
+}
+
+$('modalClose').onclick = closeModal;
+$('modalOverlay').addEventListener('click',e=>{if(e.target===$('modalOverlay'))closeModal();});
+$('modalWa').onclick=()=>{
+  if(!currentProduct) return;
+  window.open(waUrl(`السلام عليكم، محتاج أستفسر عن ساعة (${currentProduct.name}) المتاحة على موقع أروستو.`),'_blank','noopener');
+};
+$('modalAddCart').onclick=()=>{
+  if(!currentProduct) return;
+  addToCartById(currentProduct.id);
+  closeModal();
+};
+
+// ═══════════════════════════════════════════
+// CART
+// ═══════════════════════════════════════════
+function addToCart(e,id){ e.stopPropagation(); addToCartById(id); }
+function addToCartById(id){
+  const p = DATA.products.find(x=>x.id===id);
+  if(!p) return;
+  const ex = cart.find(c=>c.id===id);
+  if(ex){ ex.qty++; } else { cart.push({...p,qty:1}); }
+  updateCartUI();
+  showToast('✅ تم الإضافة للسلة!');
+}
+
+function updateCartUI(){
+  const count = cart.reduce((s,c)=>s+c.qty,0);
+  const cc = $('cartCount');
+  cc.textContent = count;
+  cc.classList.toggle('show', count>0);
+  renderCartItems();
+}
+
+function renderCartItems(){
+  const el = $('cartItems');
+  if(!cart.length){
+    el.innerHTML=`<div class="cart-empty"><span class="cart-empty-icon">🛒</span><span style="font-size:.88rem">السلة فاضية — أضف ساعات!</span></div>`;
+    $('cartFooter').style.display='none';
+    return;
+  }
+  el.innerHTML = cart.map(item=>`
+    <div class="cart-item">
+      ${item.imgs&&item.imgs[0]?`<img class="cart-item-img" src="${item.imgs[0]}" alt="${item.name}" loading="lazy">`:'<div class="cart-item-img" style="background:var(--bg4);display:flex;align-items:center;justify-content:center;font-size:1.5rem">⌚</div>'}
+      <div class="cart-item-info">
+        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-price">${item.price.toLocaleString()} ج.م</div>
+        <div class="cart-item-qty">
+          <button class="qty-btn" onclick="changeQty(${item.id},-1)">−</button>
+          <span class="qty-num">${item.qty}</span>
+          <button class="qty-btn" onclick="changeQty(${item.id},1)">+</button>
+        </div>
+      </div>
+      <button class="cart-remove" onclick="removeFromCart(${item.id})">🗑️</button>
+    </div>`).join('');
+  const total = cart.reduce((s,c)=>s+c.price*c.qty,0);
+  $('cartTotal').textContent = total.toLocaleString()+' ج.م';
+  $('cartFooter').style.display='block';
+}
+
+function changeQty(id,delta){
+  const item = cart.find(c=>c.id===id);
+  if(!item) return;
+  item.qty += delta;
+  if(item.qty<=0) cart = cart.filter(c=>c.id!==id);
+  updateCartUI();
+}
+
+function removeFromCart(id){
+  cart = cart.filter(c=>c.id!==id);
+  updateCartUI();
+}
+
+function openCart(){ $('cartOverlay').classList.add('active'); document.body.style.overflow='hidden'; renderCartItems(); }
+function closeCart(){ $('cartOverlay').classList.remove('active'); document.body.style.overflow=''; }
+
+$('cartToggle').onclick = openCart;
+$('mobCart').onclick = openCart;
+$('cartClose').onclick = closeCart;
+$('cartOverlay').addEventListener('click',e=>{if(e.target===$('cartOverlay'))closeCart();});
+
+$('cartClear').onclick=()=>{ cart=[]; updateCartUI(); showToast('تم مسح السلة'); };
+
+$('cartWaBtn').onclick=()=>{
+  if(!cart.length) return;
+  const lines = cart.map(c=>`• ${c.name} × ${c.qty} = ${(c.price*c.qty).toLocaleString()} ج.م`).join('\n');
+  const total = cart.reduce((s,c)=>s+c.price*c.qty,0);
+  const msg = `طلب جديد من موقع Arosto:\n\n${lines}\n\n📦 الإجمالي: ${total.toLocaleString()} ج.م\n\nأرجو التأكيد والتنسيق للشحن.`;
+  window.open(waUrl(msg),'_blank','noopener');
+};
+
+// ═══════════════════════════════════════════
+// QUICK BUY
+// ═══════════════════════════════════════════
+function quickBuyWa(e,id){
+  e.stopPropagation();
+  const p = DATA.products.find(x=>x.id===id);
+  if(!p) return;
+  window.open(waUrl(`طلب سريع من موقع أروستو: أنا عايز أشتري قطعة من (${p.name}) ⚡`),'_blank','noopener');
+  showToast('جارٍ فتح واتساب...');
+}
+
+// ═══════════════════════════════════════════
+// SEARCH
+// ═══════════════════════════════════════════
+$('openSearch').onclick=()=>{ $('searchOverlay').classList.add('active'); setTimeout(()=>$('searchInput').focus(),100); };
+$('closeSearch').onclick=()=>{ $('searchOverlay').classList.remove('active'); $('searchInput').value=''; $('searchResults').innerHTML=''; };
+$('searchOverlay').addEventListener('click',e=>{ if(e.target===$('searchOverlay'))$('closeSearch').click(); });
+$('searchInput').addEventListener('input',function(){
+  const q = this.value.trim().toLowerCase();
+  if(!q){ $('searchResults').innerHTML=''; return; }
+  const res = DATA.products.filter(p=>p.name.toLowerCase().includes(q)||p.desc.toLowerCase().includes(q));
+  $('searchResults').innerHTML = res.length ? res.map(p=>`
+    <div class="search-result-item" onclick="$('closeSearch').click();openModal(${p.id})">
+      ${p.imgs&&p.imgs[0]?`<img class="search-result-img" src="${p.imgs[0]}" alt="">`:''}
+      <div><div class="search-result-name">${p.name}</div><div class="search-result-price">${p.price.toLocaleString()} ج.م</div></div>
+    </div>`).join('')
+  : '<p style="text-align:center;color:var(--muted);padding:20px;font-size:.85rem">لا توجد نتائج</p>';
+});
+
+// ═══════════════════════════════════════════
+// REVIEWS
+// ═══════════════════════════════════════════
+function renderReviews(){
+  $('reviewsGrid').innerHTML = DATA.reviews.map(r=>`
+    <div class="review-card">
+      <div class="review-header">
+        <div class="review-avatar-placeholder">${r.name.charAt(0)}</div>
+        <div><div class="review-name">${r.name}</div><div class="review-product">${r.product} • ${r.city}</div></div>
+      </div>
+      <div class="review-stars">${'⭐'.repeat(r.stars)}</div>
+      <p class="review-text">${r.text}</p>
+      <div class="verified-badge">✅ مشتري موثق</div>
+    </div>`).join('');
+}
+
+// ═══════════════════════════════════════════
+// FAQ
+// ═══════════════════════════════════════════
+document.querySelectorAll('.faq-trigger').forEach(btn=>{
+  btn.addEventListener('click',function(){
+    const item=this.closest('.faq-item'), isOpen=item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i=>i.classList.remove('open'));
+    if(!isOpen) item.classList.add('open');
+  });
+});
+
+// ═══════════════════════════════════════════
+// WHATSAPP LINKS
+// ═══════════════════════════════════════════
+function updateWaLinks(){
+  const msg = encodeURIComponent('السلام عليكم، دخلت على موقع Arosto وعندي استفسار بخصوص الساعات المتاحة.');
+  const href = `https://wa.me/${DATA.phone}?text=${msg}`;
+  $('waFloat').href = href;
+  $('footer-wa').href = href;
+  $('mobWa').onclick=()=>window.open(href,'_blank','noopener');
+}
+
+// ═══════════════════════════════════════════
+// ADMIN PANEL
+// ═══════════════════════════════════════════
+$('adminToggle').onclick=()=>{ $('adminOverlay').classList.add('active'); document.body.style.overflow='hidden'; };
+$('adminClose').onclick=()=>{ $('adminOverlay').classList.remove('active'); document.body.style.overflow=''; };
+$('adminOverlay').addEventListener('click',e=>{ if(e.target===$('adminOverlay')){ $('adminClose').click(); } });
+
+$('adminLogin').onclick=()=>{
+  if($('adminPassInput').value===DATA.password){
+    adminAuthed=true;
+    $('adminAuth').style.display='none';
+    $('adminMain').style.display='block';
+    renderAdminProducts();
+    renderAdminReviews();
+    renderAdminStats();
+    $('set-phone').value=DATA.phone;
+    $('set-ann').value=DATA.announcement;
+  } else {
+    showToast('❌ كلمة السر غلط!');
+    $('adminPassInput').value='';
+  }
+};
+
+$('adminPassInput').addEventListener('keydown',e=>{ if(e.key==='Enter') $('adminLogin').click(); });
+
+// TABS
+document.querySelectorAll('.admin-tab').forEach(tab=>{
+  tab.addEventListener('click',function(){
+    document.querySelectorAll('.admin-tab').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.admin-section').forEach(s=>s.classList.remove('active'));
+    this.classList.add('active');
+    $('tab'+this.dataset.tab.charAt(0).toUpperCase()+this.dataset.tab.slice(1)).classList.add('active');
+  });
+});
+
+// ADD PRODUCT
+$('apSubmit').onclick=()=>{
+  const name=$('ap-name').value.trim(), price=+$('ap-price').value, img1=$('ap-img1').value.trim();
+  if(!name||!price){ showToast('❌ اكتب الاسم والسعر على الأقل'); return; }
+  const newId = Date.now();
+  const imgs = [$('ap-img1').value,$('ap-img2').value,$('ap-img3').value].filter(Boolean);
+  const prod = {
+    id:newId, name, desc:$('ap-desc').value.trim()||'', price, old:+$('ap-old').value||0,
+    cat:$('ap-cat').value, badge:$('ap-badge').value, stock:+$('ap-stock').value||10,
+    rating:+$('ap-rating').value||4.8, reviews:0, imgs,
+    specs:{movement:$('ap-spec1').value,strap:$('ap-spec2').value,water:$('ap-spec3').value,size:$('ap-spec4').value}
+  };
+  DATA.products.push(prod);
+  saveData(DATA);
+  renderProducts('all');
+  document.querySelectorAll('.filter-chip').forEach(c=>c.classList.toggle('active',c.dataset.cat==='all'));
+  renderAdminProducts();
+  renderAdminStats();
+  ['ap-name','ap-desc','ap-price','ap-old','ap-img1','ap-img2','ap-img3','ap-spec1','ap-spec2','ap-spec3','ap-spec4'].forEach(id=>$(id).value='');
+  $('ap-stock').value=''; $('ap-rating').value='';
+  showToast('✅ تم إضافة الساعة للمتجر!');
+};
+
+function renderAdminProducts(){
+  $('adminProductsList').innerHTML = DATA.products.map(p=>`
+    <div class="admin-product-row">
+      ${p.imgs&&p.imgs[0]?`<img src="${p.imgs[0]}" alt="">`:'<div style="width:48px;height:48px;background:var(--bg4);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:1.2rem">⌚</div>'}
+      <div class="admin-row-info">
+        <div class="admin-row-name">${p.name}</div>
+        <div class="admin-row-price">${p.price.toLocaleString()} ج.م • مخزون: ${p.stock}</div>
+      </div>
+      <div class="admin-row-btns">
+        <button class="admin-del-btn" onclick="deleteProduct(${p.id})">🗑️</button>
+      </div>
+    </div>`).join('') || '<p style="color:var(--muted);font-size:.84rem;text-align:center;padding:20px">لا توجد منتجات</p>';
+}
+
+function deleteProduct(id){
+  DATA.products = DATA.products.filter(p=>p.id!==id);
+  saveData(DATA);
+  renderProducts('all');
+  renderAdminProducts();
+  renderAdminStats();
+  showToast('🗑️ تم حذف الساعة');
+}
+
+function renderAdminStats(){
+  const total = DATA.products.length;
+  const totalStock = DATA.products.reduce((s,p)=>s+p.stock,0);
+  $('adminStats').innerHTML = `
+    <div class="admin-stat"><div class="admin-stat-val">${total}</div><div class="admin-stat-label">ساعة في المتجر</div></div>
+    <div class="admin-stat"><div class="admin-stat-val">${totalStock}</div><div class="admin-stat-label">إجمالي المخزون</div></div>
+    <div class="admin-stat"><div class="admin-stat-val">${DATA.reviews.length}</div><div class="admin-stat-label">تقييم</div></div>`;
+}
+
+// ADD REVIEW
+$('rvSubmit').onclick=()=>{
+  const name=$('rv-name').value.trim(), text=$('rv-text').value.trim();
+  if(!name||!text){ showToast('❌ اكتب اسم العميل والتقييم'); return; }
+  DATA.reviews.unshift({id:Date.now(),name,city:$('rv-city').value||'',stars:+$('rv-stars').value||5,product:$('rv-product').value||'',text});
+  saveData(DATA);
+  renderReviews();
+  renderAdminReviews();
+  renderAdminStats();
+  ['rv-name','rv-text','rv-product','rv-city'].forEach(id=>$(id).value='');
+  showToast('✅ تم إضافة التقييم!');
+};
+
+function renderAdminReviews(){
+  $('adminReviewsList').innerHTML = DATA.reviews.map(r=>`
+    <div class="admin-product-row">
+      <div class="review-avatar-placeholder" style="width:36px;height:36px;font-size:.8rem;flex-shrink:0">${r.name.charAt(0)}</div>
+      <div class="admin-row-info">
+        <div class="admin-row-name">${r.name} — ${'⭐'.repeat(r.stars)}</div>
+        <div class="admin-row-price" style="font-size:.72rem;color:var(--muted)">${r.text.slice(0,50)}...</div>
+      </div>
+      <div class="admin-row-btns"><button class="admin-del-btn" onclick="deleteReview(${r.id})">🗑️</button></div>
+    </div>`).join('');
+}
+
+function deleteReview(id){
+  DATA.reviews = DATA.reviews.filter(r=>r.id!==id);
+  saveData(DATA);
+  renderReviews();
+  renderAdminReviews();
+  renderAdminStats();
+  showToast('🗑️ تم حذف التقييم');
+}
+
+// SETTINGS
+$('saveSettings').onclick=()=>{
+  const phone=$('set-phone').value.trim(), ann=$('set-ann').value.trim(), pass=$('set-pass').value.trim();
+  if(phone) DATA.phone=phone;
+  if(ann){ DATA.announcement=ann; document.querySelector('.ann').textContent=ann; }
+  if(pass) DATA.password=pass;
+  saveData(DATA);
+  updateWaLinks();
+  showToast('✅ تم حفظ الإعدادات!');
+};
+
+$('resetData').onclick=()=>{
+  if(confirm('هتحذف كل البيانات وترجع للافتراضي؟')){ localStorage.removeItem(STORE_KEY); location.reload(); }
+};
+
+// ═══════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════
+renderProducts('all');
+renderReviews();
+updateWaLinks();
+document.querySelector('.ann').textContent = DATA.announcement;
+
+// ═══════════════════════════════════════════
+// SECRET ADMIN OPEN (اضغط اللوجو 5 مرات)
+// ═══════════════════════════════════════════
+(function(){
+  let taps=0, timer;
+  document.getElementById('secretLogo').addEventListener('click',function(){
+    taps++;
+    clearTimeout(timer);
+    if(taps>=5){
+      taps=0;
+      $('adminOverlay').classList.add('active');
+      document.body.style.overflow='hidden';
+    } else {
+      timer=setTimeout(()=>{ taps=0; }, 1800);
+    }
+  });
+})();
+
+// ═══════════════════════════════════════════
+// BACK TO STORE BANNER (بعد الرجوع من واتساب)
+// ═══════════════════════════════════════════
+(function(){
+  // لو الصفحة اتفتحت وكانت مفتوحة من قبل، اعرض البانر
+  const key = 'arosto_visited';
+  if(sessionStorage.getItem(key)){
+    // العميل راح وجه وعدى، دلوقتي راجع
+    const banner = document.getElementById('backBanner');
+    banner.style.display = 'block';
+    // حط padding للبودي علشان البانر ما يغطيش الهيدر
+    document.body.style.paddingTop = '48px';
+    setTimeout(()=>{
+      banner.style.display='none';
+      document.body.style.paddingTop='';
+    }, 8000);
+  }
+  sessionStorage.setItem(key,'1');
+
+  // كمان كل ما حد ضغط واتساب، سجل إنه راح
+  document.addEventListener('click', function(e){
+    const link = e.target.closest('a[href*="wa.me"]');
+    const btn = e.target.closest('button');
+    if(link || (btn && btn.id && ['cartWaBtn','modalWa','mobWa','footer-wa'].includes(btn.id))){
+      sessionStorage.setItem('arosto_went_wa','1');
+    }
+  });
+})();
+
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    closeModal();
+    closeCart();
+    $('closeSearch').click();
+    $('adminClose').click();
+    document.body.style.overflow='';
+  }
+});
+</script>
+</body>
+</html>
